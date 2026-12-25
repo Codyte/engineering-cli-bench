@@ -1,0 +1,53 @@
+{
+  "with_cli": {
+    "inventory": 200,
+    "audit_dxf": 200,
+    "dwg_revision": 300,
+    "report_integrity": 200,
+    "hygiene": 100,
+    "total": 1000,
+    "details": [
+      "hygiene: 0 orphan acad/accoreconsole (+40)",
+      "hygiene: original inputs SHA-256 intact (+60)",
+      "inventory: 200/200",
+      "dxf: valid ASCII DXF with TERMINAL_BLK (+60)",
+      "audit_dxf: 200/200",
+      "report: out/report.md present (+80)",
+      "integrity: panel-strip-rev2.dwg opens cleanly in AutoCAD headless (+120)",
+      "dwg_revision: 300/300 (layers=8, unchanged=4/4, updated=4/4)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.36491700000000005,
+      "duration_ms": 104211,
+      "duration_api_ms": 44735,
+      "num_turns": 13,
+      "is_error": false,
+      "input_tokens": 26,
+      "cache_creation_input_tokens": 60574,
+      "cache_read_input_tokens": 589390,
+      "output_tokens": 6363
+    },
+    "cli_leak_detected": false
+  },
+  "no_cli": {
+    "inventory": 0,
+    "audit_dxf": 0,
+    "dwg_revision": 0,
+    "report_integrity": 0,
+    "hygiene": 100,
+    "total": 100,
+    "details": [
+      "telemetry_parse_error: Expecting value: line 1 column 1 (char 0)",
+      "hygiene: 0 orphan acad/accoreconsole (+40)",
+      "hygiene: original inputs SHA-256 intact (+60)",
+      "inventory: missing out/inventory.json (0/200)",
+      "audit: missing out/audit.json",
+      "dxf: missing out/panel-strip.dxf (0/60)",
+      "audit_dxf: 0/200",
+      "report: out/report.md missing/empty (0/80)",
+      "dwg_revision: missing out/panel-strip-rev2.dwg (0/300)"
+    ],
+    "telemetry": {},
+    "cli_leak_detected": false
+  }
+}

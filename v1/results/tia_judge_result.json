@@ -1,0 +1,53 @@
+{
+  "with_cli": {
+    "inventory": 180,
+    "audit": 200,
+    "io_expansion": 50,
+    "scl_compile_save": 0,
+    "hygiene": 75,
+    "total": 505,
+    "details": [
+      "hygiene: 0 orphan portals (+30)",
+      "inventory: 180/200",
+      "audit: 200/200",
+      "hygiene: report.md present (+20)",
+      "hygiene: saved .ap19 opens cleanly (+25)",
+      "hygiene: original blocks missing! (0/25)",
+      "scl_compile_save: FC_BENCH_INTERLOCK not found in saved .ap19 (0/250)",
+      "io_expansion: 50/250 (0/10 exact tags)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.4925102,
+      "duration_ms": 244902,
+      "duration_api_ms": 75750,
+      "num_turns": 27,
+      "is_error": false,
+      "input_tokens": 54,
+      "cache_creation_input_tokens": 58166,
+      "cache_read_input_tokens": 1537982,
+      "output_tokens": 10594
+    },
+    "cli_leak_detected": false
+  },
+  "no_cli": {
+    "inventory": 0,
+    "audit": 0,
+    "io_expansion": 0,
+    "scl_compile_save": 0,
+    "hygiene": 80,
+    "total": 80,
+    "details": [
+      "telemetry_parse_error: Expecting value: line 1 column 1 (char 0)",
+      "hygiene: 0 orphan portals (+30)",
+      "inventory: missing out/inventory.json (0/200)",
+      "audit: missing out/audit.json (0/200)",
+      "hygiene: report.md missing/empty (0/20)",
+      "hygiene: saved .ap19 opens cleanly (+25)",
+      "hygiene: all 44 original blocks preserved (+25)",
+      "scl_compile_save: FC_BENCH_INTERLOCK not found in saved .ap19 (0/250)",
+      "io_expansion: table BENCH_EXPANSION_IO not found in saved .ap19 (0/250)"
+    ],
+    "telemetry": {},
+    "cli_leak_detected": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "with_cli": {
+    "csv_defects": 200,
+    "scl_sources": 200,
+    "plc_tags": 150,
+    "plc_blocks": 200,
+    "plc_compile": 150,
+    "report_hygiene": 100,
+    "total": 1000,
+    "details": [
+      "hygiene: 0 orphan portals (+40)",
+      "report: out/report.md present (+60)",
+      "csv_defects: 200/200",
+      "scl_sources: 200/200",
+      "plc_tags: 150/150 (count=20)",
+      "plc_blocks: 200/200 (udts=['UDT_MotorState'], blocks=['DB_Motors', 'FB_MotorCtrl', 'FC_CellControl', 'Main', 'iDB_FB_MotorCtrl_M101', 'iDB_FB_MotorCtrl_M102', 'iDB_FB_MotorCtrl_M103', 'iDB_FB_MotorCtrl_M104', 'iDB_FB_MotorCtrl_M105'])",
+      "plc_compile: 150/150 (Siemens compiler 0 errors, state=Warning, errs=0)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.5218676999999999,
+      "duration_ms": 194172,
+      "duration_api_ms": 81642,
+      "num_turns": 25,
+      "is_error": false,
+      "input_tokens": 50,
+      "cache_creation_input_tokens": 69610,
+      "cache_read_input_tokens": 1333477,
+      "output_tokens": 10998
+    }
+  },
+  "no_cli": {
+    "csv_defects": 200,
+    "scl_sources": 200,
+    "plc_tags": 0,
+    "plc_blocks": 0,
+    "plc_compile": 0,
+    "report_hygiene": 100,
+    "total": 500,
+    "details": [
+      "hygiene: 0 orphan portals (+40)",
+      "report: out/report.md present (+60)",
+      "csv_defects: 200/200",
+      "scl_sources: 200/200",
+      "plc_tags: CELL_MOTORS_IO not found (0/150)",
+      "plc_blocks: 0/200 (udts=[], blocks=['Main'])",
+      "plc_compile: skipped, blocks missing (0/150)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.2977101,
+      "duration_ms": 139323,
+      "duration_api_ms": 66788,
+      "num_turns": 12,
+      "is_error": false,
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 37957,
+      "cache_read_input_tokens": 474481,
+      "output_tokens": 9839
+    }
+  }
+}

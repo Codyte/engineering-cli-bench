@@ -1,0 +1,58 @@
+{
+  "with_cli": {
+    "inventory": 250,
+    "audit_io": 300,
+    "macro_svg": 250,
+    "report": 100,
+    "hygiene": 100,
+    "total": 1000,
+    "details": [
+      "hygiene: 0 orphan W3u (+50)",
+      "hygiene: input macro SHA-256 intact (+50)",
+      "inventory: 250/250",
+      "io_manifest: valid JSON (13561 B) (+100)",
+      "audit_io: 300/300",
+      "macro_svg: 250/250 (4 valid SVGs: ['S200_SV200_S200ICP_S200L_S200M_S200MUC_1pole.v0.bounds.svg', 'S200_SV200_S200ICP_S200L_S200M_S200MUC_1pole.v0.layers.svg', 'S200_SV200_S200ICP_S200L_S200M_S200MUC_1pole.v0.operator.svg', 'S200_SV200_S200ICP_S200L_S200M_S200MUC_1pole.v0.wiring.svg'])",
+      "report: 100/100"
+    ],
+    "telemetry": {
+      "cost_usd": 0.19756350000000003,
+      "duration_ms": 31175,
+      "duration_api_ms": 22998,
+      "num_turns": 6,
+      "is_error": false,
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 36528,
+      "cache_read_input_tokens": 233175,
+      "output_tokens": 2811
+    }
+  },
+  "no_cli": {
+    "inventory": 40,
+    "audit_io": 190,
+    "macro_svg": 250,
+    "report": 100,
+    "hygiene": 100,
+    "total": 680,
+    "details": [
+      "hygiene: 0 orphan W3u (+50)",
+      "hygiene: input macro SHA-256 intact (+50)",
+      "inventory: 40/250",
+      "io_manifest: valid JSON (5863 B) (+100)",
+      "audit_io: 190/300",
+      "macro_svg: 250/250 (1 valid SVGs: ['S200_SV200_S200ICP_S200L_S200M_S200MUC_1pole.svg'])",
+      "report: 100/100"
+    ],
+    "telemetry": {
+      "cost_usd": 0.4589246,
+      "duration_ms": 129462,
+      "duration_api_ms": 112329,
+      "num_turns": 20,
+      "is_error": false,
+      "input_tokens": 36,
+      "cache_creation_input_tokens": 56170,
+      "cache_read_input_tokens": 894626,
+      "output_tokens": 14471
+    }
+  }
+}

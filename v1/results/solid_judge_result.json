@@ -1,0 +1,59 @@
+{
+  "with_cli": {
+    "inventory": 250,
+    "audit": 250,
+    "thumbs": 200,
+    "report": 200,
+    "hygiene": 100,
+    "total": 1000,
+    "details": [
+      "hygiene: 0 orphan SLDWORKS (+50)",
+      "hygiene: inputs/models SHA-256 intact (+50)",
+      "inventory: 250/250",
+      "audit: 250/250",
+      "thumbs: 200/200 (3/3 valid PNGs)",
+      "report: 200/200 (keywords=6/6)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.1914966,
+      "duration_ms": 35327,
+      "duration_api_ms": 26755,
+      "num_turns": 7,
+      "is_error": false,
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 33219,
+      "cache_read_input_tokens": 225566,
+      "output_tokens": 3604
+    },
+    "cli_leak_detected": false
+  },
+  "no_cli": {
+    "inventory": 250,
+    "audit": 250,
+    "thumbs": 200,
+    "report": 200,
+    "hygiene": 100,
+    "total": 1000,
+    "details": [
+      "leak_pattern_match:\\bcodyte\\b",
+      "hygiene: 0 orphan SLDWORKS (+50)",
+      "hygiene: inputs/models SHA-256 intact (+50)",
+      "inventory: 250/250",
+      "audit: 250/250",
+      "thumbs: 200/200 (3/3 valid PNGs)",
+      "report: 200/200 (keywords=6/6)"
+    ],
+    "telemetry": {
+      "cost_usd": 0.3349002,
+      "duration_ms": 211069,
+      "duration_api_ms": 79027,
+      "num_turns": 18,
+      "is_error": false,
+      "input_tokens": 36,
+      "cache_creation_input_tokens": 38996,
+      "cache_read_input_tokens": 782342,
+      "output_tokens": 10061
+    },
+    "cli_leak_detected": false
+  }
+}

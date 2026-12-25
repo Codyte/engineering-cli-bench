@@ -1,0 +1,47 @@
+{
+  "with_cli": {
+    "inventory": 190,
+    "audit": 200,
+    "patch": 300,
+    "report": 100,
+    "hygiene": 100,
+    "total": 890,
+    "details": [
+      "hygiene: 0 orphan E3Studio/E3Viewer (+50)",
+      "hygiene: inputs/app SHA-256 intact (+50)",
+      "inventory: 190/250",
+      "audit: 200/250",
+      "patch: 300/300 (rules-check script-option-explicit=0 on patched domain!)",
+      "report: 100/100"
+    ],
+    "telemetry": {
+      "cost_usd": 0.1923826,
+      "duration_ms": 31684,
+      "duration_api_ms": 21949,
+      "num_turns": 7,
+      "is_error": false,
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 34178,
+      "cache_read_input_tokens": 273526,
+      "output_tokens": 2829
+    }
+  },
+  "no_cli": {
+    "inventory": 0,
+    "audit": 0,
+    "patch": 0,
+    "report": 0,
+    "hygiene": 100,
+    "total": 100,
+    "details": [
+      "telemetry_parse_error: Expecting value: line 1 column 1 (char 0)",
+      "hygiene: 0 orphan E3Studio/E3Viewer (+50)",
+      "hygiene: inputs/app SHA-256 intact (+50)",
+      "inventory: missing out/inventory.json (0/250)",
+      "audit: missing out/audit.json (0/250)",
+      "patch: missing out/patched/Controlle.dom (0/300)",
+      "report: missing/empty (0/100)"
+    ],
+    "telemetry": {}
+  }
+}

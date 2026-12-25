@@ -1,0 +1,65 @@
+# engineering-cli-bench
+
+Open, reproducible **A/B benchmark suite** comparing AI agents (Claude Sonnet + `/onecall`) **with** vs **without** dedicated engineering CLIs across real industrial engineering software (TIA Portal, AutoCAD, SOLIDWORKS, Revit, Elipse E3, EPLAN P8).
+
+Live web report & machine-readable JSON:
+- HTML report: https://startautomation.com.br/benchmarks/
+- Machine-readable JSON: https://startautomation.com.br/benchmarks.json
+
+---
+
+## Why This Repo Exists (Anti-Bias Design)
+
+Vendor benchmarks are rightly met with skepticism. To eliminate hidden bias, this repository publishes:
+1. **Exact task specifications (`spec.md`) and synthetic/public input fixtures** (zero client NDA files).
+2. **Deterministic Blind Judge scripts (`judge.py`, 0–1000 points)** that validate saved files through native vendor compilers/oracles (Siemens TIA compiler, native SOLIDWORKS COM mass oracle, AutoCAD headless reader).
+3. **Raw Blind Judge JSON results** — including **every case where the CLI did NOT win on score or cost** (e.g., V2 AutoCAD `880` vs `1000` when the agent ran `cad purge` after creating empty layers; V2 SOLIDWORKS `1000` vs `1000` with near-identical API cost `\$0.255` vs `\$0.247`; V1 Elipse `890/1000`).
+4. **Two explicit test modes:**
+   - **V1 (Cold-Start Real World — 6 suites):** real projects, no hints for the control group — exposes real unattended blockers (Openness Firewall, unsigned Revit add-in modal, `accoreconsole.exe` hang, proprietary binary formats).
+   - **V2 (Complex End-to-End Authoring + Fair-Play Mode — 3 suites):** multi-step engineering authoring where the control group receives explicit Fair-Play hints (COM dispatch / bounded timeouts) so it completes without hanging on popups, allowing direct apples-to-apples comparison of engineering efficiency.
+
+---
+
+## V2 Results — Complex Authoring + Fair-Play Mode (`2026-12-25`, Claude Sonnet)
+
+| Suite | Complex Engineering Task | Score (CLI) | Score (No-CLI Fair-Play) | Time (CLI) | Time (No-CLI) | Speedup | Cost (CLI) | Cost (No-CLI) | Turns (A vs B) | Honest Takeaway |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **TIA Portal V19** (`v2/tia/`) | 5-motor S7-1500 cell: detect/fix 3 planted CSV defects, author `UDT_MotorState` + `FB_MotorCtrl` (`TON` 5s) + `DB_Motors` + `FC_CellControl` + 5 iDBs, import 20 tags, **compile 0 errors**, save `.ap19` | **1000 / 1000** | **500 / 1000** | **3m 14s** (`194.2s`) | `2m 19s` (`139.3s`) | *(B stopped at offline)* | **\$0.5219** | **\$0.2977** | `25` vs `12` | Both tie `400/400` on offline CSV+SCL text. Only CLI imports, verifies with Siemens compiler (**0 errors**), and saves `.ap19` (+500 pts for +\$0.22 / +55s). |
+| **AutoCAD 2027** (`v2/cad/`) | Expand terminal strip (`8 → 12` blocks, `32 → 48` attrs), add 4 layers, `AUDIT`+`PURGE`, export DXF + vector PDF + BOM JSON | **880 / 1000** | **1000 / 1000** | **2m 04s** (`123.9s`) | **7m 53s** (`473.1s`) | **3.82×** | **\$0.2820** | **\$0.4553** | `11` vs `21` | **CLI was 3.82× faster and 38% cheaper.** Worker A lost 120 pts because the agent called `cad purge` *after* creating 4 empty layers (purging them); Worker B purged first via COM. |
+| **SOLIDWORKS 2026** (`v2/solid/`) | Parametric 3D edit (`D1@Base` 50→60mm, `D1@Rib` 10→14mm, `D1@Fillet1` 4→5mm), +2 custom props, rebuild, verify mass (`+24.05%`), export STEP | **1000 / 1000** | **1000 / 1000** | **1m 36s** (`95.6s`) | **2m 27s** (`146.7s`) | **1.53×** | **\$0.2552** | **\$0.2465** | `12` vs `12` | Both scored `1000/1000` verified by independent native COM mass oracle. On a single-part COM edit, API cost ties (`\$0.255` vs `\$0.247`); CLI is **1.53× faster** with dry-run guardrails. |
+
+---
+
+## V1 Results — Cold-Start Real World Across 6 Installed Suites (`2026-12-25`, Claude Sonnet)
+
+Full raw judge outputs in `v1/results/`.
+
+| Suite | Score (CLI) | Score (No-CLI Cold-Start) | Time (CLI) | Time (No-CLI) | Cost (CLI) | Cost (No-CLI) | What Happened Without CLI |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **TIA Portal V19** | **1000** *(980 strict)* | **50** *(0 eng.)* | `4m 05s` | `> 8m 00s` timeout | `\$0.4925` | `null` | Hung `7m24s` on TIA Openness Firewall modal |
+| **AutoCAD 2027** | **1000** | **60** *(0 eng.)* | `1m 44s` | `> 7m 00s` timeout | `\$0.3649` | `null` | Hung `6m50s` on first `accoreconsole.exe` call |
+| **SOLIDWORKS 2026** | **1000** | **1000** | `35.3s` | `3m 31s` (`211.1s`) | `\$0.1915` | `\$0.3349` | Succeeded via COM GUI; CLI ran **6.0× faster, 43% cheaper** offline in Ring-0 |
+| **Revit 2027** | **1000** | **500** | `1m 36s` | `> 7m 00s` timeout | `\$0.2168` | `null` | Extracted OLE2 headers/PNG, then hung `6m` on unsigned add-in modal |
+| **Elipse E3 6.9** | **890** | **100** *(0 eng.)* | `31.7s` | `> 7m 00s` timeout | `\$0.1924` | `null` | Spent 7m reverse-engineering binary EFS format; CLI patched `480 → 0` scripts in `31.7s` |
+| **EPLAN P8 2026** | **1000** | **680** | `31.2s` | `2m 09s` (`129.5s`) | `\$0.1976` | `\$0.4589` | Ad-hoc `.eod` parser **silently undercounted 64%–90%** (`909` vs `9,139` functions, `24` vs `75` PLC I/Os, QA `null`) while costing **2.32× more** |
+
+---
+
+## When You Do NOT Need an Engineering CLI
+
+To keep this benchmark honest, here is where a dedicated CLI is **not** necessary:
+- **Pure offline text generation** (writing uncompiled SCL drafts, cleaning CSVs, generating Markdown specs): frontier LLMs already score 100% without a CLI (see V2 TIA offline tie `400/400`).
+- **One-off single-part COM edits** where you already have a clean Python `win32com` script and the CAD GUI open: API cost is similar (see V2 SOLIDWORKS `\$0.255` vs `\$0.247`), though the CLI still saves time (`1.53×`) and adds dry-run/sandbox safety.
+- **Interactive visual/ergonomic design** that requires human visual judgment in the native GUI.
+
+Where engineering CLIs deliver decisive ROI: **unattended CI/agent workflows** (bypassing firewall/modal/console hangs), **offline Ring-0 batch analytics & binary patching** (`4×–13×` faster, zero desktop license occupied), **real compiler verification** (TIA Portal 0-error builds), and **eliminating silent undercounting** on proprietary binary formats (EPLAN `.edb`, Elipse `.prj`).
+
+---
+
+## Reproducing Locally
+
+1. Clone this repository.
+2. Pick any suite under `v2/tia/`, `v2/cad/`, or `v2/solid/`.
+3. Copy `inputs/` into two isolated working directories (`run_with_cli` and `run_no_cli`).
+   - For `v2/tia/`: create a clean TIA Portal V19 project with CPU `6ES7 511-1AK02-0AB0/V2.9` named `PLC_1` inside `BenchV2_Plant/Project1.ap19`.
+4. Run your agent on `inputs/spec.md` in each workspace, then run `python judge.py <results_dir>`.

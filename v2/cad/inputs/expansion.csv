@@ -1,0 +1,9 @@
+action,terminal,panel,tag,wire,x,y
+update,X1:5,PLC-PANEL-02,PT-101,AI0.0,,
+update,X1:6,PLC-PANEL-02,LT-102,AI0.1,,
+update,X1:7,PLC-PANEL-02,KM-201,DO0.0,,
+update,X1:8,PLC-PANEL-02,YV-202,DO0.1,,
+insert,X1:9,PLC-PANEL-03,TT-301,AI1.0,160,0
+insert,X1:10,PLC-PANEL-03,FT-302,AI1.1,180,0
+insert,X1:11,PLC-PANEL-03,KM-303,DO1.0,200,0
+insert,X1:12,PLC-PANEL-03,YV-304,DO1.1,220,0

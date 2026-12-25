@@ -1,0 +1,60 @@
+{
+  "with_cli": {
+    "dwg_layers": 30,
+    "dwg_terminals": 350,
+    "dxf_pdf": 200,
+    "bom_json": 200,
+    "report_hygiene": 100,
+    "total": 880,
+    "details": [
+      "hygiene: 0 orphan acad/accoreconsole (+30)",
+      "hygiene: input panel-strip.dwg intact (+30)",
+      "report: out/report.md present (+40)",
+      "dwg_layers: 30/150 (total_layers=5)",
+      "dwg_terminals: 350/350 (unchanged=4/4, updated=4/4, inserted=4/4, total_inserts=12)",
+      "dxf: valid DXF containing X1:12 (+100)",
+      "pdf: valid PDF (18488 B) (+100)",
+      "bom_json: 200/200"
+    ],
+    "telemetry": {
+      "cost_usd": 0.28201180000000003,
+      "duration_ms": 123912,
+      "duration_api_ms": 38473,
+      "num_turns": 11,
+      "is_error": false,
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 44143,
+      "cache_read_input_tokens": 514258,
+      "output_tokens": 5397
+    }
+  },
+  "no_cli": {
+    "dwg_layers": 150,
+    "dwg_terminals": 350,
+    "dxf_pdf": 200,
+    "bom_json": 200,
+    "report_hygiene": 100,
+    "total": 1000,
+    "details": [
+      "hygiene: 0 orphan acad/accoreconsole (+30)",
+      "hygiene: input panel-strip.dwg intact (+30)",
+      "report: out/report.md present (+40)",
+      "dwg_layers: 150/150 (total_layers=9)",
+      "dwg_terminals: 350/350 (unchanged=4/4, updated=4/4, inserted=4/4, total_inserts=12)",
+      "dxf: valid DXF containing X1:12 (+100)",
+      "pdf: valid PDF (13271 B) (+100)",
+      "bom_json: 200/200"
+    ],
+    "telemetry": {
+      "cost_usd": 0.4552674000000001,
+      "duration_ms": 473112,
+      "duration_api_ms": 121724,
+      "num_turns": 21,
+      "is_error": false,
+      "input_tokens": 42,
+      "cache_creation_input_tokens": 48136,
+      "cache_read_input_tokens": 1032594,
+      "output_tokens": 15938
+    }
+  }
+}
