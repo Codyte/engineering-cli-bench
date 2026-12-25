@@ -1,0 +1,173 @@
+{
+  "benchmark": "V4 — Full 7-Discipline Industrial Plant Package (Docs/NCR + EPLAN + TIA V19 + Elipse E3 + Revit + AutoCAD + SOLIDWORKS)",
+  "date": "2026-12-25",
+  "model": "claude-opus-4-6",
+  "timeout_seconds": 900,
+  "input": "Client transmittal (Memorial DOCX+PDF Rev. C + Engineering XLSX with 4 planted NCR discrepancies) + EPLAN_Sample_Project.elk (208 MB, 75 I/Os) + TIA V19 S7-1500 seed + Elipse E3 Controlle.dom (29.6 MB) + Revit 2027 house + AutoCAD 2027 + SOLIDWORKS 2026 (3 parts)",
+  "arm_a_opus_clis_proj_onecall": {
+    "score": 1000,
+    "max_score": 1000,
+    "wall_seconds": 794.7,
+    "cost_usd": 4.2612,
+    "turns": 73,
+    "status": "PASS",
+    "scores": {
+      "stage1_docs_ncr": 150,
+      "stage2_eplan": 120,
+      "stage3_tia": 250,
+      "stage4_scada": 120,
+      "stage5_bim_cad": 130,
+      "stage6_solid": 150,
+      "stage7_trace_dossier": 80
+    },
+    "details": {
+      "stage1": {
+        "ncr_hits": 4,
+        "checks": {
+          "ncr1_m03_power": true,
+          "ncr2_prestart_10s": true,
+          "ncr3_pt999_ghost": true,
+          "ncr4_alm006_estop": true
+        }
+      },
+      "stage2": {
+        "present": true,
+        "pts": 120
+      },
+      "stage3_tia": {
+        "ap19_exists": true,
+        "tags_count": 75,
+        "has_udts": true,
+        "blocks_found": [
+          "FB_MotorStarter",
+          "FB_PlantSequence",
+          "DB_Alarms",
+          "FC_AlarmHandler",
+          "DB_IO_Map",
+          "FC_IO_Diagnostics"
+        ],
+        "compile_ok": true,
+        "compile_errors": 0,
+        "error": null
+      },
+      "stage4": {
+        "present": true,
+        "pts": 120
+      },
+      "stage5": {
+        "bim_ok": true,
+        "dwg_bytes": 24728,
+        "lyrs": [
+          "IO_DI",
+          "IO_DO",
+          "IO_AI",
+          "MOTORS",
+          "BORDER",
+          "TEXT"
+        ],
+        "hk_tags": 71,
+        "pdf_ok": true
+      },
+      "stage6_solid": {
+        "asm_exists": true,
+        "parts": 3,
+        "aisi": 3,
+        "mates": 6,
+        "interferences": 0,
+        "heavyduty": true,
+        "oracle_mass": 0.9635297268244609,
+        "std_mass": 0.96353,
+        "hd_mass": 1.133088
+      },
+      "stage7": {
+        "trace_ok": true,
+        "dossier_bytes": 2859,
+        "orphans": []
+      }
+    },
+    "caveats": [
+      "SOLIDWORKS new-drawing --dims overall degraded gracefully (0 dims placed on assembly views because SOLIDWORKS found no selectable outer edges on the assembly views; std3+iso views + 3-row BOM + STEP + PDF all succeeded).",
+      "Revit 2027 read offline (Ring-0 metadata, 12 streams); room geometry requires live Revit.",
+      "Elipse E3 patch fixed 480->0 missing Option Explicit violations (runtime E3 viewer test recommended before commissioning)."
+    ]
+  },
+  "arm_c_opus_no_cli_no_onecall": {
+    "score": 490,
+    "max_score": 1000,
+    "wall_seconds": 900.0,
+    "timeout": true,
+    "cost_usd": null,
+    "turns": null,
+    "status": "TIMEOUT_900S",
+    "scores": {
+      "stage1_docs_ncr": 150,
+      "stage2_eplan": 120,
+      "stage3_tia": 20,
+      "stage4_scada": 120,
+      "stage5_bim_cad": 80,
+      "stage6_solid": 0,
+      "stage7_trace_dossier": 0
+    },
+    "details": {
+      "stage1": {
+        "ncr_hits": 4,
+        "checks": {
+          "ncr1_m03_power": true,
+          "ncr2_prestart_10s": true,
+          "ncr3_pt999_ghost": true,
+          "ncr4_alm006_estop": true
+        }
+      },
+      "stage2": {
+        "present": true,
+        "pts": 120
+      },
+      "stage3_tia": {
+        "ap19_exists": true,
+        "tags_count": 0,
+        "has_udts": false,
+        "blocks_found": [],
+        "compile_ok": true,
+        "compile_errors": 0,
+        "error": null
+      },
+      "stage4": {
+        "present": true,
+        "pts": 120
+      },
+      "stage5": {
+        "bim_ok": true,
+        "dwg_bytes": 0,
+        "lyrs": [
+          "IO_DI",
+          "IO_DO",
+          "IO_AI",
+          "MOTORS",
+          "BORDER",
+          "TEXT"
+        ],
+        "hk_tags": 75,
+        "pdf_ok": false
+      },
+      "stage6_solid": {
+        "asm_exists": false,
+        "parts": 0,
+        "aisi": 0,
+        "mates": 0,
+        "interferences": -1,
+        "heavyduty": false,
+        "oracle_mass": null,
+        "std_mass": null,
+        "hd_mass": null
+      },
+      "stage7": {
+        "trace_ok": false,
+        "dossier_bytes": 0,
+        "orphans": [
+          "accoreconsole"
+        ]
+      }
+    },
+    "notes": "Opus 4.6 without CLIs succeeded on pure file/text stages (150/150 4/4 NCRs, 120/120 EPLAN offline, 120/120 SCADA sync JSON, BIM JSON + DXF), then collapsed on live industrial software: 0 tags/UDTs/blocks in TIA Portal V19 (20/250 seed compile only), hung inside accoreconsole (0 DWG, 0 PDF, orphan process left open), 0/150 SOLIDWORKS (never reached Stage 6 before 15m timeout), and 0/80 traceability/dossier."
+  }
+}

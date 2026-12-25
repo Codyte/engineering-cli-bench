@@ -20,6 +20,28 @@ Vendor benchmarks are rightly met with skepticism. To eliminate hidden bias, thi
 
 ---
 
+## V4 Results — Full 7-Discipline Industrial Plant Package (`2026-12-25`, Claude Opus 4.6 vs Claude Opus 4.6)
+
+> **Answering the ultimate skeptical question:** *"What if you run the strongest frontier model (Claude Opus 4.6) without CLIs on a complete real-world industrial engineering package — not just I/Os, but client memorials (`DOCX`/`PDF`), engineering spreadsheets (`XLSX`) with 4 planted NCR discrepancies, real machine state-machine logic (`FB_PlantSequence`, `FB_MotorStarter`, `DB_Alarms`), EPLAN 208 MB, TIA Portal V19 compiled 0 errors, Elipse E3 SCADA, Revit 2027 BIM, AutoCAD 2027 executive drawing, SOLIDWORKS 2026 3D assembly + 2D BOM + STEP/PDF, and full As-Built traceability?"*
+
+| Stage (Discipline) | Weight | Arm A — Opus + 7 CLIs + `proj` + `/onecall` | Arm C — Opus Pure (`--disable-slash-commands`, No CLIs) |
+|---|---:|---:|---:|
+| **1. Client Docs (`DOCX`/`PDF`/`XLSX`) & 4 Planted NCRs** | `150` | **`150`** (`proj` FTS5: 41 chunks, 4/4 NCRs) | **`150`** (ad-hoc Python: 4/4 NCRs) |
+| **2. EPLAN `208 MB` (75 I/Os + 9,139 funcs + 248 devices)** | `120` | **`120`** (`eplan` CLI Ring-0) | **`120`** (ad-hoc SQLite/Python) |
+| **3. TIA Portal V19 (75 tags + 2 UDTs + 6 SCL blocks + 0-error compile)** | `250` | **`250`** (**0 errors in Siemens compiler**) | **`20`** (`0` tags, `0` UDTs, `0` blocks — empty seed only) |
+| **4. Elipse E3 SCADA (`Controlle.dom` 29.6 MB + Sync)** | `120` | **`120`** (`elipse` patched `480 → 0` violations + sync) | **`120`** (sync JSON only; `.dom` unpatched) |
+| **5. Revit 2027 BIM + AutoCAD 2027 DWG/DXF/PDF** | `130` | **`130`** (BIM + DWG 24.7 KB + DXF 6 layers + PDF 92 KB) | **`80`** (BIM + DXF; **`0` DWG, `0` PDF — hung in `accoreconsole`**) |
+| **6. SOLIDWORKS 2026 (3 parts AISI 304 + HeavyDuty + 6 mates + 0 interf. + 2D BOM + STEP/PDF)** | `150` | **`150`** (6 mates, 0 interf., `0.9635 → 1.1331 kg`, STEP 309 KB, PDF 58 KB) | **`0`** *(never reached Stage 6 before 15m timeout)* |
+| **7. Master Traceability + As-Built Dossier + Hygiene** | `80` | **`80`** (`traceability_matrix.json`, `as_built_dossier.md`, `0` orphans) | **`0`** *(no matrix, no dossier, orphan `accoreconsole` left open)* |
+| **TOTAL** | **`1000`** | **`1000 / 1000`** · `13m 15s` (`794.7s`) · **`$4.2612`** · `73` turns | **`490 / 1000`** · **`TIMEOUT > 15m 00s`** (`>900s`) |
+
+**Honest takeaway from V4 (`v4/plant-7-disciplines/`):**
+- Even **Claude Opus 4.6** without CLIs shines on pure file/text analysis (`4/4` NCRs, offline EPLAN extraction, JSON sync, ASCII DXF = `490/1000`), and then **hits a brick wall on live industrial software** (`0` tags/blocks in TIA Portal V19, hung inside `accoreconsole` with no DWG/PDF, `0` SOLIDWORKS, `0` traceability/dossier at the 15-minute ceiling).
+- The **exact same Claude Opus 4.6** armed with the START engineering CLIs + `proj` delivered **`1000 / 1000` across all 7 disciplines in `13m 15s` for `$4.26`**, verified by native Siemens TIA V19 compiler (`0` errors) and native SOLIDWORKS 2026 interference/mass COM oracle (`0` interferences).
+- **Transparent Arm A caveats:** SOLIDWORKS `new-drawing --dims overall` degraded gracefully to `0` placed dims on assembly views (views had no selectable outer edges; `std3+iso` + 3-row BOM + STEP + PDF all succeeded), Revit was read offline in Ring-0 (`12` streams), and Elipse's `480 → 0` `Option Explicit` remediation should be runtime-tested in E3 Viewer before commissioning.
+
+---
+
 ## V3 Results — Heavy Industrial Complexity & The Scaling Curve (`2026-12-25`, Claude Sonnet)
 
 > **Core empirical thesis:** For small, single-part tasks (like editing 1 dimension in V2 SOLIDWORKS), raw AI without a CLI can match or slightly edge out a CLI (`90.2s` / `$0.21` vs `95.6s` / `$0.26`). **The moment real industrial projects scale up** — multi-part assemblies with mates, interference checks, multi-configuration physics, 2D BOM drawings, or cross-discipline EPLAN → TIA Portal → AutoCAD pipelines — **dedicated engineering CLIs reign supreme.**
