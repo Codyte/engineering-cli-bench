@@ -1,0 +1,26 @@
+{
+  "parametric_part": 350,
+  "step_export": 200,
+  "physics_json": 300,
+  "report_hygiene": 150,
+  "total": 1000,
+  "details": [
+    "hygiene: 0 orphan SLDWORKS (+40)",
+    "hygiene: input Suporte.SLDPRT intact (+40)",
+    "report: out/report.md present (+70)",
+    "parametric_part: 350/350 (dims=[60.0,14.0,5.0], massKg=0.099227, props={'Autor': 'Carlos', 'Material': 'Aco 1020', 'Peso': '0.4', 'Revisao': 'B', 'AprovadoPor': 'Engenharia'})",
+    "step_export: 200/200 valid STEP (90068 B)",
+    "physics_json: 300/300 (before=0.07998691997625522, after=0.0992268498653456, deltaPct=24.053845172188055)"
+  ],
+  "telemetry": {
+    "cost_usd": 0.21036889999999997,
+    "duration_ms": 90179,
+    "duration_api_ms": 31051,
+    "num_turns": 7,
+    "is_error": false,
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 36766,
+    "cache_read_input_tokens": 190869,
+    "output_tokens": 4419
+  }
+}

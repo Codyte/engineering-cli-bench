@@ -1,0 +1,29 @@
+{
+  "dwg_layers": 150,
+  "dwg_terminals": 350,
+  "dxf_pdf": 200,
+  "bom_json": 200,
+  "report_hygiene": 100,
+  "total": 1000,
+  "details": [
+    "hygiene: 0 orphan acad/accoreconsole (+30)",
+    "hygiene: input panel-strip.dwg intact (+30)",
+    "report: out/report.md present (+40)",
+    "dwg_layers: 150/150 (total_layers=9)",
+    "dwg_terminals: 350/350 (unchanged=4/4, updated=4/4, inserted=4/4, total_inserts=12)",
+    "dxf: valid DXF containing X1:12 (+100)",
+    "pdf: valid PDF (18137 B) (+100)",
+    "bom_json: 200/200"
+  ],
+  "telemetry": {
+    "cost_usd": 0.3113151,
+    "duration_ms": 361608,
+    "duration_api_ms": 76363,
+    "num_turns": 20,
+    "is_error": false,
+    "input_tokens": 40,
+    "cache_creation_input_tokens": 33420,
+    "cache_read_input_tokens": 735351,
+    "output_tokens": 10402
+  }
+}

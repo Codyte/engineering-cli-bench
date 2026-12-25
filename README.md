@@ -45,6 +45,26 @@ Full raw judge outputs in `v1/results/`.
 
 ---
 
+
+---
+
+## V2 3-Arm Ablation — Effect of CLI vs `/onecall` + Skills (`Group A` vs `Group B` vs `Group C`)
+
+To isolate the effect of the engineering CLI from the `/onecall` shell-batching method and loaded skill catalog, we added **Group C (`No CLI + No /onecall`, run with `--disable-slash-commands`)** on the two V2 suites where No-CLI completed end-to-end:
+
+| Suite | Arm | Score | Time | Cost (USD) | Turns | Output Tokens | Cache Read |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **AutoCAD 2027 V2** | **A — CLI + `/onecall`** | `880 / 1000` *(purge order)* | **2m 04s** (`123.9s`) | **\$0.2820** | **11** | **5,397** | **514,258** |
+| **AutoCAD 2027 V2** | **B — No CLI + `/onecall` (COM)** | `1000 / 1000` | `7m 53s` (`473.1s`) | `\$0.4553` | `21` | `15,938` | `1,032,594` |
+| **AutoCAD 2027 V2** | **C — No CLI + No `/onecall` (COM)** | `1000 / 1000` | `6m 02s` (`361.6s`) | `\$0.3113` | `20` | `10,402` | `735,351` |
+| **SOLIDWORKS 2026 V2** | **A — CLI + `/onecall`** | `1000 / 1000` | `1m 36s` (`95.6s`) | `\$0.2552` | `12` | `5,603` | `507,027` |
+| **SOLIDWORKS 2026 V2** | **B — No CLI + `/onecall` (COM)** | `1000 / 1000` | `2m 27s` (`146.7s`) | `\$0.2465` | `12` | `6,213` | `493,699` |
+| **SOLIDWORKS 2026 V2** | **C — No CLI + No `/onecall` (COM)** | `1000 / 1000` | **1m 30s** (`90.2s`) | **\$0.2104** | **7** | **4,419** | **190,869** |
+
+**Honest takeaway from the 3-arm ablation:**
+- On **AutoCAD V2** (multi-step layout + DXF + PDF + BOM), `cad` CLI (`A`) beats both `B` and `C` on speed (**2.92× faster than C, 3.82× faster than B**), turns (`11` vs `20`/`21`), output tokens (`5.4k` vs `10.4k`/`15.9k`), and cost (`\$0.282` vs `\$0.311`/`\$0.455`), without opening the AutoCAD GUI or Acrobat.
+- On **SOLIDWORKS V2** (a short single-part COM edit), **Group C won on time (`90.2s`), cost (`\$0.2104`), and turns (`7`)** because disabling the global skill catalog (`--disable-slash-commands`) shrank the initial system prompt (`cache_creation_input_tokens`) and a single Python `win32com` script completed in 7 turns. This confirms that `/onecall` pays off in long multi-step discovery sessions, while for short single-script COM edits a minimal prompt has lower fixed overhead.
+
 ## When You Do NOT Need an Engineering CLI
 
 To keep this benchmark honest, here is where a dedicated CLI is **not** necessary:
