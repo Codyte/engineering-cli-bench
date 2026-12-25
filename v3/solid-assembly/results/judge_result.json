@@ -1,0 +1,95 @@
+{
+  "benchmark": "V3-2 Heavy Multi-Part SOLIDWORKS 2026 Assembly, Physics & 2D Documentation",
+  "date": "2026-12-25",
+  "model": "claude-sonnet-4-6",
+  "input": "3 SOLIDWORKS 2026 parts (Peca1, Peca2, Suporte) -> AISI 304 + HeavyDuty config (+25% thickness) + 3-part assembly + >=4 real mates + 0 interferences + 2-state physics + 2D drawing (std3+iso + BOM) + STEP + PDF",
+  "arm_a_cli_onecall": {
+    "score": 1000,
+    "max_score": 1000,
+    "wall_seconds": 234.4,
+    "cost_usd": 0.4833,
+    "turns": 19,
+    "status": "PASS",
+    "scores": {
+      "stage1_parts_material_config": 200,
+      "stage2_assembly_mates_physics": 350,
+      "stage3_drawing_exports": 300,
+      "stage4_bom_report": 150
+    },
+    "details": {
+      "stage1": {
+        "aisi_count": 3,
+        "has_heavyduty_config": true,
+        "std_mass": 0.96352972682446,
+        "hd_mass": 1.1330878435367864
+      },
+      "stage2": {
+        "parts_found": 3,
+        "mate_count": 6,
+        "interferences": 0,
+        "oracle_mass_kg": 0.96353,
+        "phys_match": true,
+        "review_ok": true
+      },
+      "stage3": {
+        "drw_bytes": 149423,
+        "step_bytes": 308798,
+        "step_ok": true,
+        "pdf_bytes": 57676,
+        "pdf_ok": true
+      },
+      "stage4": {
+        "bom_items": 3,
+        "report_bytes": 1348
+      }
+    },
+    "caveat": "solid new-drawing --dims overall currently refuses assemblies (used --dims none with std3+iso + 3-row BOM); HeavyDuty assembly mass measured via auxiliary Asm_V3_HD.SLDASM because no single-verb in-place component config switch existed yet."
+  },
+  "arm_c_no_cli_no_onecall": {
+    "score": 1000,
+    "max_score": 1000,
+    "wall_seconds": 475.1,
+    "cost_usd": 0.958,
+    "turns": 56,
+    "status": "PASS",
+    "scores": {
+      "stage1_parts_material_config": 200,
+      "stage2_assembly_mates_physics": 350,
+      "stage3_drawing_exports": 300,
+      "stage4_bom_report": 150
+    },
+    "details": {
+      "stage1": {
+        "aisi_count": 3,
+        "has_heavyduty_config": true,
+        "std_mass": 0.9635309361960154,
+        "hd_mass": 1.1330875732901307
+      },
+      "stage2": {
+        "parts_found": 3,
+        "mate_count": 6,
+        "interferences": 0,
+        "oracle_mass_kg": 0.96353,
+        "phys_match": true,
+        "review_ok": true
+      },
+      "stage3": {
+        "drw_bytes": 116549,
+        "step_bytes": 308874,
+        "step_ok": true,
+        "pdf_bytes": 49299,
+        "pdf_ok": true
+      },
+      "stage4": {
+        "bom_items": 3,
+        "report_bytes": 2483
+      }
+    },
+    "caveat": "Had to generate SOLIDWORKS COM type library manually after AddMate5 late-bound failure; first HeavyDuty edit accidentally overwrote all configs and required rework; 2D drawing dimensions were inaccurate (107.5x75.5x90.0 mm vs true 109.2x81.5x75.0 mm)."
+  },
+  "comparison": {
+    "speedup_a_vs_c": 2.03,
+    "cost_savings_pct": 49.6,
+    "turns_ratio_c_vs_a": 2.95
+  }
+}

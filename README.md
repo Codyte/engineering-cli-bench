@@ -20,6 +20,17 @@ Vendor benchmarks are rightly met with skepticism. To eliminate hidden bias, thi
 
 ---
 
+## V3 Results — Heavy Industrial Complexity & The Scaling Curve (`2026-12-25`, Claude Sonnet)
+
+> **Core empirical thesis:** For small, single-part tasks (like editing 1 dimension in V2 SOLIDWORKS), raw AI without a CLI can match or slightly edge out a CLI (`90.2s` / `$0.21` vs `95.6s` / `$0.26`). **The moment real industrial projects scale up** — multi-part assemblies with mates, interference checks, multi-configuration physics, 2D BOM drawings, or cross-discipline EPLAN → TIA Portal → AutoCAD pipelines — **dedicated engineering CLIs reign supreme.**
+
+| Benchmark | Scaled Industrial Scope | Arm A (CLI + `/onecall`) | Arm C (No CLI, `--disable-slash-commands`) | Speedup / Delta | Honest Takeaway |
+|---|---|---|---|---|---|
+| **V3-1 Cross-Discipline** (`v3/cross-discipline/`) | `EPLAN_Sample_Project.elk` (208 MB, 75 real PLC I/Os) → disambiguate 75 unique S7-1500 tags + `DB_IO_Map` + `FC_IO_Diagnostics` + **compile 0 errors in TIA V19** → AutoCAD 2027 DWG/DXF/PDF (5 layers, 75/75 tags) + `traceability.json` (0 orphans) | **1000 / 1000** · `3m 20s` (`199.5s`) · **`$0.4701`** · `23` turns | **312 / 1000** · **`TIMEOUT > 10m 00s`** (`>600s`) | **> 3.0× faster** · **+688 pts** | Arm C extracted all 75 EPLAN signals offline (`250/250`), proving raw AI handles static files well — then **collapsed across live vendor software**: `0` tags & `0` blocks in TIA V19, hung inside `accoreconsole` (`0/250` AutoCAD, orphan process left open), no traceability or report. |
+| **V3-2 SOLIDWORKS Heavy Assembly** (`v3/solid-assembly/`) | 3 parts (`AISI 304`) + `HeavyDuty` config (+25% thickness) + 3-part assembly + `>=4` real mates + **0 interferences** + 2-state mass/CG physics (`0.9635 → 1.1331 kg`, `+17.60%`) + 2D drawing (`std3+iso` + BOM) + STEP (309 KB) + PDF | **1000 / 1000** · `3m 54s` (`234.4s`) · **`$0.4833`** · `19` turns | **1000 / 1000** · `7m 55s` (`475.1s`) · **`$0.9580`** · `56` turns | **2.03× faster** · **49.6% cheaper** · **2.95× fewer turns** | **Exact proof of the scaling curve on the same software:** on 1 part (V2), Arm C tied (`90s`, `$0.21`, `7` turns). Scaling to 3 parts + mates + 0 interferences + 2 configs + 2D BOM drawing flipped the outcome: Arm C took **2.03× longer, cost 1.98× more, burned 56 turns**, had to generate a COM type library manually (`AddMate5` failed late-bound), overwrote all configs on its first edit, and placed inaccurate drawing dims (`107.5×75.5×90.0` vs true `109.2×81.5×75.0 mm`). Arm A's honest caveat: `new-drawing --dims overall` currently refuses assemblies (`--dims none` used). |
+
+---
+
 ## V2 Results — Complex Authoring + Fair-Play Mode (`2026-12-25`, Claude Sonnet)
 
 | Suite | Complex Engineering Task | Score (CLI) | Score (No-CLI Fair-Play) | Time (CLI) | Time (No-CLI) | Speedup | Cost (CLI) | Cost (No-CLI) | Turns (A vs B) | Honest Takeaway |

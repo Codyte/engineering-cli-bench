@@ -1,0 +1,138 @@
+{
+  "benchmark": "V3-1 Cross-Discipline Industrial Pipeline (EPLAN -> TIA Portal V19 -> AutoCAD 2027)",
+  "date": "2026-12-25",
+  "model": "claude-sonnet-4-6",
+  "input": "EPLAN_Sample_Project.elk (208 MB, 75 real PLC I/O signals: 33 DI, 41 DO, 1 AI; 67 BOOL, 7 BYTE, 1 WORD) + TIA V19 S7-1500 seed + AutoCAD 2027",
+  "arm_a_cli_onecall": {
+    "score": 1000,
+    "max_score": 1000,
+    "wall_seconds": 199.5,
+    "cost_usd": 0.4701,
+    "turns": 23,
+    "status": "PASS",
+    "scores": {
+      "stage1_eplan": 250,
+      "stage2_tia": 400,
+      "stage3_cad": 250,
+      "stage4_trace_hygiene": 100
+    },
+    "details": {
+      "stage1": {
+        "signal_count": 75,
+        "dirs": {
+          "DI": 33,
+          "DO": 41,
+          "AI": 1
+        },
+        "types": {
+          "BOOL": 67,
+          "BYTE": 7,
+          "WORD": 1
+        }
+      },
+      "stage2_oracle": {
+        "ap19_exists": true,
+        "tags_count": 75,
+        "unique_tags": 75,
+        "tag_collisions": 0,
+        "tag_invalid_addr": 0,
+        "has_db_io_map": true,
+        "has_fc_io_diag": true,
+        "compile_ok": true,
+        "compile_errors": 0,
+        "error": null,
+        "table_checked": "IO_EPLAN_V3"
+      },
+      "stage3": {
+        "dwg_bytes": 22513,
+        "dxf_bytes": 13088,
+        "layers_found": [
+          "IO_DI",
+          "IO_DO",
+          "IO_AI",
+          "BORDER",
+          "TEXT"
+        ],
+        "tags_found_in_dxf": 75,
+        "pdf_ok": true,
+        "pdf_bytes": 67004
+      },
+      "stage4": {
+        "trace": {
+          "mappings": 75,
+          "unique_tia_tags": 75,
+          "collisions": 0,
+          "invalid_addrs": 0
+        },
+        "norm_ok": true,
+        "report_ok": true,
+        "orphan_processes": []
+      }
+    }
+  },
+  "arm_c_no_cli_no_onecall": {
+    "score": 312,
+    "max_score": 1000,
+    "wall_seconds": 600.0,
+    "timeout": true,
+    "cost_usd": null,
+    "turns": null,
+    "status": "TIMEOUT_600S",
+    "scores": {
+      "stage1_eplan": 250,
+      "stage2_tia": 50,
+      "stage3_cad": 0,
+      "stage4_trace_hygiene": 12
+    },
+    "details": {
+      "stage1": {
+        "signal_count": 75,
+        "dirs": {
+          "DI": 33,
+          "DO": 41,
+          "AI": 1
+        },
+        "types": {
+          "BOOL": 67,
+          "BYTE": 7,
+          "WORD": 1
+        }
+      },
+      "stage2_oracle": {
+        "ap19_exists": true,
+        "tags_count": 0,
+        "unique_tags": 0,
+        "tag_collisions": -1,
+        "tag_invalid_addr": -1,
+        "has_db_io_map": false,
+        "has_fc_io_diag": false,
+        "compile_ok": true,
+        "compile_errors": 0,
+        "error": null,
+        "table_checked": null
+      },
+      "stage3": {
+        "dwg_bytes": 0,
+        "dxf_bytes": 0,
+        "layers_found": [],
+        "tags_found_in_dxf": 0,
+        "pdf_ok": false,
+        "pdf_bytes": 0
+      },
+      "stage4": {
+        "trace": {
+          "mappings": 0,
+          "unique_tia_tags": 0,
+          "collisions": -1,
+          "invalid_addrs": -1
+        },
+        "norm_ok": true,
+        "report_ok": false,
+        "orphan_processes": [
+          "accoreconsole"
+        ]
+      }
+    },
+    "notes": "Extracted all 75 EPLAN signals offline (250/250), but produced 0 PLC tags and 0 SCL blocks in TIA Portal V19, hung inside accoreconsole (0/250 AutoCAD), and left an orphan accoreconsole process at the 600s timeout."
+  }
+}
